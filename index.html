@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Community Pulse — report local concerns, track submissions locally. A small social-impact reporting demo powered by semantic HTML and localStorage."
+    />
+    <title>Community Pulse — Report Concerns</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- <link rel="icon" href="assets/favicon.ico" /> -->
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header" role="banner">
+      <nav class="nav container" aria-label="Primary">
+        <h1 class="brand">Community Pulse</h1>
+        <!-- CSS-only hamburger toggle (checkbox + label) for mobile -->
+        <input
+          id="navToggle"
+          class="nav-toggle-checkbox"
+          type="checkbox"
+          aria-hidden="true"
+        />
+        <label
+          for="navToggle"
+          class="nav-toggle"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation"
+          role="button"
+          aria-expanded="false"
+        >
+          <span class="nav-icon" aria-hidden="true"></span>
+          <span class="sr-only">Menu</span>
+        </label>
+        <ul id="primary-nav" class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#initiatives">Initiatives</a></li>
+          <li><a href="#contact">Report</a></li>
+        </ul>
+      </nav>
+      <!-- header news banner (outside the nav) -->
+      <div
+        class="header-news banner"
+        role="region"
+        aria-label="Site announcements"
+        aria-live="polite"
+      >
+        <div class="container">
+          <div class="ticker-track">
+            <span>New: Water supply issue reported in Block B • </span>
+            <span>Festival: Road closure on 12th — expect diversions • </span>
+            <span>Maintenance: Streetlight repair scheduled on 15th • </span>
+            <span>New: Water supply issue reported in Block B • </span>
+            <span>Festival: Road closure on 12th — expect diversions • </span>
+            <span>Maintenance: Streetlight repair scheduled on 15th • </span>
+          </div>
+          <button
+            class="ticker-toggle"
+            aria-pressed="false"
+            aria-label="Pause announcements"
+            title="Pause announcements"
+          >
+            ❚❚
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="about" class="container about hero">
+        <div class="hero-content">
+          <h2>Make your neighbourhood heard</h2>
+          <p class="lead">
+            Community Pulse is a lightweight reporting tool for residents to
+            raise local concerns — safety, cleanliness, maintenance, or
+            community requests. Submissions are stored locally for demo
+            purposes.
+          </p>
+          <p class="kicker">Fast · Private · Local-only demo</p>
+        </div>
+        <div class="hero-graphic" aria-hidden="true">
+          <!-- Minimal decorative block (no external images per request) -->
+          <div class="hero-ornament" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section id="initiatives" class="container projects">
+        <h2>Initiatives</h2>
+        <p class="muted">
+          Small demos and community-focused utilities powering the project.
+        </p>
+        <table class="projects-table" aria-describedby="projects-desc">
+          <caption id="projects-desc">
+            Demo features
+          </caption>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Purpose</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="projectTable">
+            <tr>
+              <td>Community Reports</td>
+              <td>Collect local concerns</td>
+              <td>Demo</td>
+            </tr>
+            <tr>
+              <td>Local Storage Log</td>
+              <td>Client-side persistence (private)</td>
+              <td>Demo</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="contact" class="container contact">
+        <h2>Report a Concern</h2>
+
+        <form
+          id="contactForm"
+          class="contact-form"
+          aria-describedby="form-instructions"
+          novalidate
+        >
+          <p id="form-instructions" class="sr-only">
+            All fields required. Submissions saved locally for demo purposes
+            only.
+          </p>
+
+          <label for="name">Your name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            autocomplete="name"
+            placeholder="E.g. Dinesh from Block A"
+            required
+          />
+
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            placeholder="you@domain.com"
+            required
+          />
+
+          <label for="message">Tell us about the issue</label>
+          <textarea
+            name="message"
+            id="message"
+            rows="5"
+            placeholder="Location, what happened, who it affects..."
+            required
+          ></textarea>
+
+          <div class="form-actions">
+            <button type="submit" class="btn">Report</button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="clearSubmissions"
+            >
+              Clear All
+            </button>
+          </div>
+
+          <p
+            id="formStatus"
+            role="status"
+            aria-live="polite"
+            class="form-status"
+          ></p>
+        </form>
+
+        <h3 class="submissions-title">Reported Concerns</h3>
+        <p class="muted small">
+          Entries are kept in your browser for this demo. Use the Delete button
+          to remove individual items.
+        </p>
+        <table
+          id="submissionsTable"
+          class="submissions-table"
+          aria-describedby="submissions-desc"
+        >
+          <caption id="submissions-desc">
+            List of reported concerns
+          </caption>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Contact</th>
+              <th>Concern</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-wave" aria-hidden="true">
+        <!-- subtle SVG wave decorative edge -->
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path
+            d="M0,0 C400,120 800,0 1200,80 L1200,120 L0,120 Z"
+            fill="rgba(255,255,255,0.02)"
+          ></path>
+        </svg>
+      </div>
+      <div class="container footer-grid">
+        <div class="footer-col footer-brand">
+          <h3>Dinesh Dev</h3>
+          <p class="muted small">
+            Front‑End Developer — community tools & small demos. This project is
+            a local-only demo; data remains in your browser.
+          </p>
+        </div>
+        <!-- footer navigation removed (now in header hamburger) -->
+        <div class="footer-col footer-cta">
+          <h4>Project</h4>
+          <p class="small muted">
+            Community Pulse — a simple, private reporting demo saved to
+            localStorage.
+          </p>
+          <p class="legal">&copy; <span id="year"></span> Dinesh Dev</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- tiny accessibility helper: sync aria-expanded / aria-hidden for mobile nav -->
+    <script>
+      (function () {
+        const checkbox = document.getElementById("navToggle");
+        const label = document.querySelector('label[for="navToggle"]');
+        const nav = document.getElementById("primary-nav");
+        if (!checkbox || !label || !nav) return;
+        function sync() {
+          const open = !!checkbox.checked;
+          label.setAttribute("aria-expanded", open ? "true" : "false");
+          nav.setAttribute("aria-hidden", open ? "false" : "true");
+        }
+        // initial state
+        sync();
+        // keep in sync when toggled
+        checkbox.addEventListener("change", sync, { passive: true });
+        // close when clicking outside (small UX helper for mobile)
+        document.addEventListener("click", (e) => {
+          if (!checkbox.checked) return;
+          if (
+            !nav.contains(e.target) &&
+            !label.contains(e.target) &&
+            e.target !== checkbox
+          ) {
+            checkbox.checked = false;
+            sync();
+          }
+        });
+      })();
+    </script>
+    <script>
+      // Pause / resume ticker on touch or pointer interaction for accessibility
+      (function () {
+        const track = document.querySelector(".header-news .ticker-track");
+        if (!track) return;
+        let touchTimer = null;
+        function pause() {
+          track.classList.add("ticker-paused");
+        }
+        function resume() {
+          track.classList.remove("ticker-paused");
+        }
+        track.addEventListener("pointerenter", pause, { passive: true });
+        track.addEventListener("pointerleave", resume, { passive: true });
+        track.addEventListener("focusin", pause, { passive: true });
+        track.addEventListener("focusout", resume, { passive: true });
+        // on touch, pause for 5s so user can read
+        track.addEventListener(
+          "touchstart",
+          function () {
+            pause();
+            if (touchTimer) clearTimeout(touchTimer);
+            touchTimer = setTimeout(resume, 5000);
+          },
+          { passive: true }
+        );
+        // ticker toggle control
+        const toggle = document.querySelector(".ticker-toggle");
+        if (toggle) {
+          toggle.addEventListener(
+            "click",
+            function (e) {
+              const pressed = toggle.getAttribute("aria-pressed") === "true";
+              if (pressed) {
+                toggle.setAttribute("aria-pressed", "false");
+                toggle.setAttribute("aria-label", "Pause announcements");
+                toggle.textContent = "❚❚";
+                resume();
+              } else {
+                toggle.setAttribute("aria-pressed", "true");
+                toggle.setAttribute("aria-label", "Resume announcements");
+                toggle.textContent = "▶";
+                if (touchTimer) clearTimeout(touchTimer);
+                pause();
+              }
+            },
+            { passive: true }
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>
